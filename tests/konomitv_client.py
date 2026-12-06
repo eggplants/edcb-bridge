@@ -54,11 +54,11 @@ def load_ctrlcmdutil() -> type:
     for pkg in ("app", "app.utils"):
         sys.modules.setdefault(pkg, types.ModuleType(pkg))
     constants = types.ModuleType("app.constants")
-    constants.JST = dt.timezone(dt.timedelta(hours=9))  # ty: ignore[unresolved-attribute]
+    constants.JST = dt.timezone(dt.timedelta(hours=9))  # ty: ignore[missing-attribute]
     sys.modules["app.constants"] = constants
     edcb_pkg = _load("app.utils.edcb", edcb_dir / "__init__.py")
     edcb_pkg.__path__ = [str(edcb_dir)]
     edcbutil = types.ModuleType("app.utils.edcb.EDCBUtil")
-    edcbutil.EDCBUtil = _EDCBUtil  # ty: ignore[unresolved-attribute]
+    edcbutil.EDCBUtil = _EDCBUtil  # ty: ignore[missing-attribute]
     sys.modules["app.utils.edcb.EDCBUtil"] = edcbutil
     return _load("app.utils.edcb.CtrlCmdUtil", edcb_dir / "CtrlCmdUtil.py").CtrlCmdUtil
